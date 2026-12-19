@@ -18,3 +18,11 @@ jobs:
               run: |
                 echo "This job is running on a Windows runner."
                 echo "Operating System: $RUNNER_OS"
+    
+    mac-runner:
+        runs-on: macos-latest
+        steps:
+            - name: mac runner
+              run: |
+                echo "This job is running on a macOS runner."
+                echo "Operating System: $RUNNER_OS"
