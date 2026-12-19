@@ -1,0 +1,11 @@
+name: 03 - Workflow Runners
+on: workflow_dispatch  
+
+jobs:
+    ubuntu-runner:
+        runs-on: ubuntu-latest
+        steps:
+            - name: ubuntu runner
+              run: |
+                echo "This job is running on an Ubuntu runner."
+                echo "Operating System: $RUNNER_OS"
