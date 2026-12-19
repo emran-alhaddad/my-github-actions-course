@@ -8,4 +8,13 @@ jobs:
             - name: ubuntu runner
               run: |
                 echo "This job is running on an Ubuntu runner."
+                echo "Opera ting System: $RUNNER_OS"
+
+    windows-runner:
+        runs-on: windows-latest
+        steps:
+            - name: windows runner
+              shell: bash
+              run: |
+                echo "This job is running on a Windows runner."
                 echo "Operating System: $RUNNER_OS"
