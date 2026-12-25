@@ -1,0 +1,14 @@
+name: 05 - 1 - Filters Activity Types
+
+on:
+    pull_request:
+        types: [opened, synchronize]
+        branches:
+            - main
+
+jobs:
+    echo:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Echo message
+              run: echo "This job runs only when a pull request is opened or synchronized."
