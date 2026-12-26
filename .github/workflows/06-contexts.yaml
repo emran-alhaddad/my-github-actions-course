@@ -1,5 +1,5 @@
 name: 06 - Contexts 
-run-name: 06 - Contexts  {{ inputs.debug && ' - Debug Mode' || '' }}
+run-name: 06 - Contexts  ${{ inputs.debug && ' - Debug Mode' || '' }}
 on: 
     workflow_dispatch:
         inputs:
