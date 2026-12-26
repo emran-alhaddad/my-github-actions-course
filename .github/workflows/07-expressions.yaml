@@ -20,10 +20,10 @@ jobs:
                     echo "Ref: ${{ github.ref }}"
                     echo "SHA: ${{ github.sha }}"  
                     
-            - name: '[debug] Print when triggered from main branch'
-              if: ${{ inputs.debug && github.ref == 'refs/heads/main' }}
+            - name: '[debug] Print when triggered from master branch'
+              if: ${{ inputs.debug && github.ref == 'refs/heads/master' }}
               run: |
-                    echo "I was triggered from the main branch."
+                    echo "I was triggered from the master branch."
             
             - name: Greeting
               run: |
