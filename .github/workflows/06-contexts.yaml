@@ -23,3 +23,7 @@ jobs:
             - name: echo github vars
               run: | 
                 echo "My Variable: ${{ vars.MY_VARIABLE }}"
+            
+            - name: echo github secrets
+              run: |
+                echo "My Secret: ${{ secrets.MY_SECRET }}"
