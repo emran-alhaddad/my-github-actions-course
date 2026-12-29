@@ -10,18 +10,18 @@ jobs:
             - name: I will fail
               run: exit 1
             - name: I will run if the previous step succeeded
-              if: success()
+              if: ${{ success() }}
               run: echo "This step will be skipped because the previous step failed."
             - name: I will run if the previous step failed
-              if: failure()
+              if: ${{ failure() }}
               run: echo "This step will run because the previous step failed."
             - name: I will run always
-              if: always()
+              if: ${{ always() }}
               run: echo "This step will run regardless of the previous step's outcome."
             - name: I will run if not cancelled
-              if: !cancelled()
+              if: ${{ !cancelled() }}
               run: echo "This step will run if the workflow is not cancelled."
             - name: I will run if the previous step was cancelled
-              if: cancelled()
+              if: ${{ cancelled() }}
               run: echo "This step will run if the workflow is cancelled."
               
