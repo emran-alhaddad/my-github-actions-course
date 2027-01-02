@@ -1,0 +1,54 @@
+name: 11 - Working with Inputs
+
+on:
+  workflow_dispatch:
+    inputs:
+      deploymenyt-environment:
+        description: Select the environment to deploy to
+        default: development
+        type: choice
+        options:
+          - development
+          - staging
+          - production
+      dry-run:
+        description: Run the workflow without making any changes
+        default: false
+        type: boolean
+      release-version:
+        description: Specify the release version (e.g., v1.0.0)
+        default: v1.0.0
+        type: choice
+        options:
+          - v1.0.0
+          - v2.0.0
+          - v3.0.0
+
+jobs:
+  build:
+    name: Build and Deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Display Inputs
+        run: |
+          echo "Deployment Environment: ${{ inputs.deploymenyt-environment }}"
+          echo "Dry Run: ${{ inputs.dry-run }}"
+          echo "Release Version: ${{ inputs.release-version }}"
+
+      - name: Build Application
+        run: |
+          echo "Building application for environment: ${{ inputs.deploymenyt-environment }}"
+          sleep 5
+
+      - name: Deploy Application
+        if: ${{ !inputs.dry-run }}
+        run: |
+          echo "Deploying version ${{ inputs.release-version }} to ${{ inputs.deploymenyt-environment }}"
+          sleep 5
+
+      - name: Dry Run Notice
+        if: ${{ inputs.dry-run  }}
+        run: echo "Dry run enabled. No changes will be made."
