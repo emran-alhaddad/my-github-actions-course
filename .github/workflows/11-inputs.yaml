@@ -26,29 +26,24 @@ on:
 
 jobs:
   build:
-    name: Build and Deploy
+    name: Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-
-      - name: Display Inputs
-        run: |
-          echo "Deployment Environment: ${{ inputs.deploymenyt-environment }}"
-          echo "Dry Run: ${{ inputs.dry-run }}"
-          echo "Release Version: ${{ inputs.release-version }}"
 
       - name: Build Application
         run: |
           echo "Building application for environment: ${{ inputs.deploymenyt-environment }}"
           sleep 5
 
+  deploy:
+    name: Deploy
+    if: ${{ !inputs.dry-run }}
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy Application
-        if: ${{ !inputs.dry-run }}
         run: |
-          echo "Deploying version ${{ inputs.release-version }} to ${{ inputs.deploymenyt-environment }}"
+          echo "Deploying application version: ${{ inputs.release-version }} to environment: ${{ inputs.deploymenyt-environment }}"
           sleep 5
-
-      - name: Dry Run Notice
-        if: ${{ inputs.dry-run  }}
-        run: echo "Dry run enabled. No changes will be made."
