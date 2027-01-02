@@ -1,0 +1,33 @@
+name: 12 - Working with Outputs
+on:
+  workflow_dispatch:
+    inputs:
+        build-status:
+            description: Specify the build status
+            default: success
+            type: choice
+            options:
+                - success
+                - failure
+jobs:
+    build:
+        name: build
+        outputs:
+            build-status: ${{ steps.build_step.outputs.status }}
+        runs-on: ubuntu-latest
+        steps:
+            - name: print GITHUB_OUTPUT path
+              run: echo "$GITHUB_OUTPUT"
+            - name: build
+              id: build_step
+              run: echo "status=${{ inputs.build-status }}" >> $GITHUB_OUTPUT
+
+        
+    deploy:
+        name: deploy
+        needs: build
+        runs-on: ubuntu-latest
+        if: ${{ needs.build.outputs.build-status == 'success' }}
+        steps:
+            - name: Deploy Application
+              run: echo "Deploying application because build was successful"
